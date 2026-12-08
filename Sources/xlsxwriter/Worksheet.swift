@@ -284,6 +284,16 @@ public struct Worksheet {
         if error.rawValue != 0 { fatalError(String(cString: lxw_strerror(error))) }
         return self
     }
+
+    /// Page setup as Landscape, fit to `wide` pages across; default 1 page wide and `tall: 0` = as many pages down as needed.
+    /// Added RJ 2026-12-08
+    @discardableResult
+    public func printLandscape(fitWide wide: UInt16 = 1, tall: UInt16 = 0) -> Worksheet {
+        worksheet_set_landscape(lxw_worksheet)
+        worksheet_fit_to_pages(lxw_worksheet, wide, tall)
+        return self
+    }
+
   
     // Added, RJ 2026-09-12 and beyond  -----^    1️⃣ 2️⃣
     // And, for the ignored errors things, 9-18-2026 also.
